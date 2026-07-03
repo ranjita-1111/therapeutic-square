@@ -7,17 +7,20 @@
     <style>
         /* --- Color Palette: Inspired by Buddhist & Jungian Psychology --- */
         :root {
-            --color-sand: #f5efe6;   /* Morning fog / Earth Green / Grounding */
-            --color-clay: #a67c52;   /* Weathered temple wood / Earth */
-            --color-moss: #2d4a22;   /* Forest trust / Deep unconscious / Blackening */
-            --color-lichen: #a89f68; /* Lichen gold / Sunshine / Intuition */
-            --color-stone: #4a5d4e;  /* Cool blue / Thinking / Air */
-            --color-slate: #1a2e2a;  /* Deep moss / Absolute unconsciousness */
-            --color-cream: #fdfaf3;  /* White / Awakening / Life */
-            --color-text: #2e3b32;   /* Dark, soft text color */
+            --color-sand: #f5efe6;
+            --color-clay: #a67c52;
+            --color-moss: #2d4a22;
+            --color-lichen: #c4a855;
+            --color-gold: #d4af37;
+            --color-amber: #e8c87a;
+            --color-stone: #4a5d4e;
+            --color-slate: #1a2e2a;
+            --color-cream: #fdfaf3;
+            --color-burgundy: #6b3a4a;
+            --color-text: #2e3b32;
             --color-white: #ffffff;
-            --shadow-soft: 0 8px 25px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.1);
+            --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
             --border-radius-card: 16px;
             --font-serif: 'Georgia', 'Times New Roman', serif;
             --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -48,42 +51,27 @@
         }
 
         /* --- Typography --- */
-        h1,
-        h2,
-        h3 {
+        h1, h2, h3 {
             font-family: var(--font-serif);
             font-weight: 400;
             letter-spacing: 0.02em;
             color: var(--color-slate);
         }
 
-        h1 {
-            font-size: 3.2rem;
-            line-height: 1.2;
-        }
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            position: relative;
-            display: inline-block;
-        }
+        h1 { font-size: 3.2rem; line-height: 1.2; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; position: relative; display: inline-block; }
         h2:after {
             content: '';
             position: absolute;
             bottom: -8px;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: var(--color-lichen);
-        }
-        .text-center h2:after {
             left: 50%;
             transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--color-gold);
         }
-
-        .section-padding {
-            padding: 5rem 0;
-        }
+        .section-padding { padding: 5rem 0; }
+        .text-center { text-align: center; }
 
         /* --- Buttons --- */
         .btn {
@@ -97,54 +85,56 @@
             font-size: 1rem;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(45, 74, 34, 0.2);
+            box-shadow: 0 4px 15px rgba(45, 74, 34, 0.2);
             letter-spacing: 0.03em;
         }
-
         .btn:hover {
             background: var(--color-slate);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(26, 46, 42, 0.3);
+            box-shadow: 0 8px 25px rgba(26, 46, 42, 0.3);
         }
-
         .btn-outline {
             background: transparent;
             color: var(--color-moss);
             border: 2px solid var(--color-moss);
             box-shadow: none;
         }
-
         .btn-outline:hover {
             background: var(--color-moss);
             color: var(--color-white);
         }
-
         .btn-gold {
-            background: var(--color-lichen);
+            background: var(--color-gold);
             color: var(--color-white);
-            box-shadow: 0 4px 10px rgba(168, 159, 104, 0.3);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
         }
         .btn-gold:hover {
-            background: #8f8658;
+            background: #b8962e;
+        }
+        .btn-burgundy {
+            background: var(--color-burgundy);
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(107, 58, 74, 0.3);
+        }
+        .btn-burgundy:hover {
+            background: #4f2a36;
         }
 
         /* --- Header / Navigation --- */
         header {
             padding: 1.2rem 0;
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.15);
         }
-
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
         .logo {
             font-family: var(--font-serif);
             font-size: 1.7rem;
@@ -152,10 +142,7 @@
             font-weight: 600;
             letter-spacing: -0.5px;
         }
-        .logo span {
-            color: var(--color-lichen);
-        }
-
+        .logo span { color: var(--color-gold); }
         .nav-links {
             display: flex;
             gap: 2.5rem;
@@ -175,32 +162,42 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--color-lichen);
+            background: var(--color-gold);
             transition: width 0.3s;
         }
-        .nav-links a:hover:after {
-            width: 100%;
-        }
-        .nav-links a:hover {
-            color: var(--color-moss);
-        }
+        .nav-links a:hover:after { width: 100%; }
+        .nav-links a:hover { color: var(--color-moss); }
 
         /* --- Hero Section --- */
         .hero {
             padding: 6rem 0 5rem;
-            background: linear-gradient(135deg, var(--color-sand) 0%, #e8e2d8 100%);
+            background: linear-gradient(135deg, #f5efe6 0%, #e8e2d8 50%, #dcd5c9 100%);
             text-align: center;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
         }
-
-        .hero h1 {
-            color: var(--color-slate);
-            margin-bottom: 1rem;
+        .hero:before {
+            content: '☯';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            font-size: 300px;
+            opacity: 0.04;
+            color: var(--color-gold);
+            transform: rotate(15deg);
         }
-        .hero h1 span {
-            color: var(--color-lichen);
+        .hero:after {
+            content: '✦';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            font-size: 250px;
+            opacity: 0.04;
+            color: var(--color-moss);
         }
-
+        .hero h1 { color: var(--color-slate); margin-bottom: 1rem; }
+        .hero h1 span { color: var(--color-gold); }
         .hero p {
             font-size: 1.3rem;
             max-width: 700px;
@@ -208,7 +205,6 @@
             color: #4a5d4e;
             font-weight: 300;
         }
-
         .hero .btn-group {
             display: flex;
             gap: 1rem;
@@ -223,14 +219,10 @@
             gap: 4rem;
             align-items: center;
         }
-
         .about-image {
-            background: var(--color-clay);
-            height: 350px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-lichen));
+            height: 400px;
             border-radius: var(--border-radius-card);
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="50" cy="50" r="40" fill="%23a89f68" opacity="0.2"/><circle cx="30" cy="40" r="20" fill="%23f5efe6" opacity="0.4"/><circle cx="70" cy="60" r="25" fill="%232d4a22" opacity="0.3"/></svg>');
-            background-size: cover;
-            background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -238,29 +230,54 @@
             font-family: var(--font-serif);
             font-size: 2rem;
             letter-spacing: 2px;
-            text-shadow: 0 2px 15px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 15px rgba(0,0,0,0.2);
             box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
         }
-
+        .about-image:before {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 3rem;
+            opacity: 0.15;
+            color: var(--color-white);
+        }
+        .about-image:after {
+            content: '☯';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 5rem;
+            opacity: 0.1;
+            color: var(--color-white);
+        }
         .about-text h3 {
             font-size: 1.8rem;
             margin-bottom: 1rem;
             color: var(--color-slate);
         }
-        .about-text p {
-            margin-bottom: 1.2rem;
-            font-size: 1.05rem;
-        }
+        .about-text p { margin-bottom: 1.2rem; font-size: 1.05rem; }
         .about-text .badge {
             display: inline-block;
-            background: var(--color-lichen);
+            background: var(--color-gold);
             color: var(--color-white);
-            padding: 0.3rem 1.2rem;
+            padding: 0.3rem 1.5rem;
             border-radius: 30px;
             font-size: 0.8rem;
             font-weight: 600;
             letter-spacing: 0.5px;
             margin-top: 0.5rem;
+        }
+        .about-text .quote {
+            font-style: italic;
+            color: var(--color-burgundy);
+            padding: 1.5rem 2rem;
+            border-left: 4px solid var(--color-gold);
+            background: rgba(212, 175, 55, 0.06);
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
         }
 
         /* --- Therapies Section --- */
@@ -270,14 +287,13 @@
             gap: 2rem;
             margin-top: 2rem;
         }
-
         .therapy-card {
             background: var(--color-white);
             padding: 2rem 1.8rem;
             border-radius: var(--border-radius-card);
             box-shadow: var(--shadow-soft);
             transition: all 0.3s ease;
-            border-bottom: 4px solid var(--color-lichen);
+            border-bottom: 4px solid var(--color-gold);
             text-align: center;
         }
         .therapy-card:hover {
@@ -290,15 +306,8 @@
             color: var(--color-slate);
             margin-bottom: 0.5rem;
         }
-        .therapy-card p {
-            font-size: 0.95rem;
-            color: #5a6b5e;
-        }
-        .therapy-card .icon {
-            font-size: 2.2rem;
-            margin-bottom: 0.8rem;
-            display: block;
-        }
+        .therapy-card p { font-size: 0.95rem; color: #5a6b5e; }
+        .therapy-card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
 
         /* --- Booking Section --- */
         .booking-grid {
@@ -307,7 +316,6 @@
             gap: 3rem;
             margin-top: 2rem;
         }
-
         .pricing-card {
             background: var(--color-white);
             border-radius: var(--border-radius-card);
@@ -317,9 +325,8 @@
             transition: all 0.3s ease;
             border: 1px solid rgba(0,0,0,0.03);
         }
-
         .pricing-card.featured {
-            border: 2px solid var(--color-lichen);
+            border: 2px solid var(--color-gold);
             position: relative;
             background: var(--color-cream);
         }
@@ -329,7 +336,7 @@
             top: -12px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--color-lichen);
+            background: var(--color-gold);
             color: white;
             padding: 0.2rem 1.5rem;
             border-radius: 30px;
@@ -337,7 +344,6 @@
             font-weight: 600;
             letter-spacing: 0.5px;
         }
-
         .pricing-card h3 {
             font-size: 1.8rem;
             color: var(--color-slate);
@@ -349,10 +355,7 @@
             color: var(--color-moss);
             font-family: var(--font-serif);
         }
-        .pricing-card .price small {
-            font-size: 1rem;
-            color: #6a7b6e;
-        }
+        .pricing-card .price small { font-size: 1rem; color: #6a7b6e; }
         .pricing-card ul {
             list-style: none;
             margin: 2rem 0;
@@ -368,29 +371,77 @@
         }
         .pricing-card ul li:before {
             content: '✦';
-            color: var(--color-lichen);
+            color: var(--color-gold);
             font-size: 0.9rem;
         }
 
-        /* --- Events / Workshops --- */
+        /* --- Articles Section --- */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        .article-card {
+            background: var(--color-white);
+            border-radius: var(--border-radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        .article-card .article-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-lichen), var(--color-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.3);
+        }
+        .article-card .article-content { padding: 1.8rem; }
+        .article-card .article-date {
+            font-size: 0.75rem;
+            color: var(--color-clay);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .article-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+            color: var(--color-slate);
+        }
+        .article-card p { color: #5a6b5e; font-size: 0.95rem; }
+        .article-card .read-more {
+            display: inline-block;
+            color: var(--color-gold);
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: color 0.2s;
+        }
+        .article-card .read-more:hover { color: var(--color-moss); }
+
+        /* --- Events Section --- */
         .events-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
         }
-
         .event-item {
             background: var(--color-white);
             padding: 2rem;
             border-radius: var(--border-radius-card);
             box-shadow: var(--shadow-soft);
-            border-left: 6px solid var(--color-lichen);
+            border-left: 6px solid var(--color-gold);
             transition: 0.2s;
         }
-        .event-item:hover {
-            box-shadow: var(--shadow-hover);
-        }
+        .event-item:hover { box-shadow: var(--shadow-hover); }
         .event-item .date {
             font-size: 0.8rem;
             font-weight: 700;
@@ -420,12 +471,9 @@
             padding: 3rem 0;
             text-align: center;
             margin-top: 3rem;
-            border-top: 3px solid var(--color-lichen);
+            border-top: 3px solid var(--color-gold);
         }
-        footer p {
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
+        footer p { margin-bottom: 0.5rem; font-size: 0.95rem; }
         footer .footer-links {
             display: flex;
             justify-content: center;
@@ -437,29 +485,93 @@
             color: #d0ddd4;
             transition: color 0.2s;
         }
-        footer .footer-links a:hover {
-            color: var(--color-lichen);
+        footer .footer-links a:hover { color: var(--color-gold); }
+
+        /* --- Modal / Popup for Booking --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--color-white);
+            border-radius: var(--border-radius-card);
+            padding: 3rem;
+            max-width: 550px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .modal-content .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+        .modal-content .close:hover { color: var(--color-burgundy); }
+        .modal-content h2 {
+            font-family: var(--font-serif);
+            color: var(--color-slate);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .modal-content h2:after { display: none; }
+        .modal-content label {
+            display: block;
+            font-weight: 600;
+            margin: 1rem 0 0.3rem;
+            font-size: 0.9rem;
+            color: var(--color-text);
+        }
+        .modal-content input,
+        .modal-content select,
+        .modal-content textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            transition: border 0.2s;
+        }
+        .modal-content input:focus,
+        .modal-content select:focus,
+        .modal-content textarea:focus {
+            border-color: var(--color-gold);
+            outline: none;
+        }
+        .modal-content textarea { resize: vertical; min-height: 80px; }
+        .modal-content .btn {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            font-size: 1.1rem;
         }
 
         /* --- Responsive --- */
         @media (max-width: 850px) {
-            .about-grid,
-            .booking-grid {
+            .about-grid, .booking-grid {
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
-            .nav-links {
-                display: none;
-            }
-            h1 {
-                font-size: 2.4rem;
-            }
-            h2 {
-                font-size: 2rem;
-            }
-            .hero {
-                padding: 4rem 0;
-            }
+            .nav-links { display: none; }
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 2rem; }
+            .hero { padding: 4rem 0; }
             .pricing-card.featured:before {
                 top: -10px;
                 font-size: 0.65rem;
@@ -467,16 +579,10 @@
             }
         }
         @media (max-width: 480px) {
-            .container {
-                padding: 0 1.2rem;
-            }
-            .section-padding {
-                padding: 3rem 0;
-            }
-            .btn {
-                padding: 0.7rem 1.8rem;
-                font-size: 0.9rem;
-            }
+            .container { padding: 0 1.2rem; }
+            .section-padding { padding: 3rem 0; }
+            .btn { padding: 0.7rem 1.8rem; font-size: 0.9rem; }
+            .modal-content { padding: 2rem; }
         }
     </style>
 </head>
@@ -491,6 +597,7 @@
                     <li><a href="#about">About</a></li>
                     <li><a href="#therapies">Therapies</a></li>
                     <li><a href="#booking">Book</a></li>
+                    <li><a href="#articles">Articles</a></li>
                     <li><a href="#events">Events</a></li>
                 </ul>
             </nav>
@@ -517,11 +624,16 @@
                     Dr. Ranjita
                 </div>
                 <div class="about-text">
-                    <span class="badge">RCI Registered · 10+ Years</span>
+                    <span class="badge">RCI Licensed · M.Phil & PhD</span>
                     <h3>Know Your Psychologist</h3>
-                    <p><strong>Dr. Ranjita</strong> is a distinguished clinical psychologist with over a decade of experience in mental health. Her practice is grounded in a compassionate, evidence-based approach, integrating the depth of Jungian psychology with the clarity of modern therapeutic techniques.</p>
-                    <p>She holds a Ph.D. in Clinical Psychology and has worked extensively with individuals navigating anxiety, depression, trauma, and life transitions. Her therapeutic style is warm, contemplative, and insight-oriented — creating a safe space for profound personal growth.</p>
-                    <p>Dr. Ranjita is also a published author and a sought-after speaker on topics of mental health and well-being, with a deep commitment to making psychological care accessible and holistic.</p>
+                    <p><strong>Dr. Ranjita</strong> is a clinical psychologist whose work resides at the confluence of rigorous scientific inquiry and the profound mysteries of the human psyche. With over a decade of experience spanning clinical practice, research, teaching, and training, she approaches psychological healing not merely as symptom management, but as a sacred journey toward wholeness.</p>
+                    <p>Her path has been shaped by a deep reverence for both the empirical tradition of modern psychology and the timeless wisdom embedded in Jungian thought, contemplative traditions, and the symbolic languages of the unconscious. Her credentials — including the <strong>UGC-NET (JRF)</strong>, <strong>ICMR-JRF</strong>, and the <strong>IACP Best Research Paper Award</strong> — speak to her scholarly rigor, yet her practice is animated by something more: a quiet faith in each individual's innate capacity for growth, integration, and transformation.</p>
+                    <div class="quote">
+                        "One does not become enlightened by imagining figures of light, but by making the darkness conscious."<br>
+                        <span style="font-size:0.9rem; color:var(--color-clay);">— C.G. Jung</span>
+                    </div>
+                    <p>Dr. Ranjita works with children, adolescents, adults, couples, and families navigating a wide spectrum of psychological concerns — anxiety, depression, obsessive-compulsive disorder, trauma, grief, relationship difficulties, identity struggles, and personality-related challenges.</p>
+                    <p>As the founder of <strong>The Therapeutic Square</strong>, she envisions a space where individuals are invited to pause, reflect, and begin the courageous work of self-discovery. The name itself reflects her philosophy: the "square" represents a grounded, safe container — a mandala of sorts — where the scattered fragments of experience can be brought together, examined with kindness, and transformed into a coherent whole.</p>
                     <a href="#booking" class="btn" style="margin-top:1rem;">Begin Your Journey</a>
                 </div>
             </div>
@@ -585,7 +697,7 @@
                         <li>Ideal for follow-ups</li>
                         <li>Quick clarity &amp; support</li>
                     </ul>
-                    <a href="#" class="btn btn-gold">Book Now</a>
+                    <button onclick="openBooking('30-min Video', '₹899')" class="btn btn-gold">Book Now</button>
                 </div>
 
                 <!-- 1-Hour Session -->
@@ -598,16 +710,53 @@
                         <li>Comprehensive therapy</li>
                         <li>Deep therapeutic work</li>
                     </ul>
-                    <a href="#" class="btn btn-gold">Book Now</a>
+                    <button onclick="openBooking('1-hour Video', '₹1199')" class="btn btn-gold">Book Now</button>
                 </div>
             </div>
             <p style="margin-top:2rem; font-size:0.9rem; color:#5a6b5e;">* 30-min video consultation: ₹899 · 30-min telephonic: ₹699 · 1-hr video: ₹1199 · 1-hr telephonic: ₹999</p>
         </div>
     </section>
 
+    <!-- Articles Section -->
+    <section id="articles" class="section-padding" style="background: var(--color-cream);">
+        <div class="container text-center">
+            <h2>Articles &amp; Reflections</h2>
+            <p style="max-width:600px; margin:0 auto 1rem; font-size:1.1rem;">Insights on psychology, healing, and the journey of self-discovery.</p>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-image">📜</div>
+                    <div class="article-content">
+                        <div class="article-date">Coming Soon</div>
+                        <h4>The Shadow and the Self</h4>
+                        <p>Exploring Carl Jung's concept of the shadow and its role in psychological integration and personal growth.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-image">☯</div>
+                    <div class="article-content">
+                        <div class="article-date">Coming Soon</div>
+                        <h4>Mindfulness and the Mandala</h4>
+                        <p>How ancient contemplative practices intersect with modern psychology to create wholeness and inner peace.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-image">🌿</div>
+                    <div class="article-content">
+                        <div class="article-date">Coming Soon</div>
+                        <h4>Anxiety as a Doorway</h4>
+                        <p>Reframing anxiety not as an enemy, but as a messenger pointing toward deeper psychological truth.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Events Section -->
-    <section id="events" class="section-padding" style="background: var(--color-cream);">
-        <div class="container">
+    <section id="events" class="section-padding">
+        <div class="container text-center">
             <h2>Workshops &amp; Seminars</h2>
             <p style="margin-bottom:1.5rem; font-size:1.1rem;">Stay tuned for upcoming events. New dates are announced regularly.</p>
             <div class="events-list">
@@ -630,23 +779,54 @@
                     <span class="status">Announcing Soon</span>
                 </div>
             </div>
-            <p style="margin-top:2rem; text-align:center; font-style:italic;">To host a workshop or seminar, please reach out via the booking form.</p>
+            <p style="margin-top:2rem; font-style:italic;">To host a workshop or seminar, please reach out via the booking form.</p>
         </div>
     </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBooking()">&times;</span>
+            <h2>Book Your Session</h2>
+            <p style="text-align:center; color:#5a6b5e; margin-bottom:1.5rem;">Fill in your details and we'll get back to you within 24 hours.</p>
+
+            <!-- Replace YOUR_EMAIL with your actual email address -->
+            <form action="https://formspree.io/f/YOUR_EMAIL" method="POST">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Your full name" required>
+
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+
+                <label for="session_type">Session Type *</label>
+                <select id="session_type" name="session_type" required>
+                    <option value="30-min Video - ₹899">30-min Video Consultation - ₹899</option>
+                    <option value="30-min Telephonic - ₹699">30-min Telephonic Consultation - ₹699</option>
+                    <option value="1-hour Video - ₹1199">1-hour Video Consultation - ₹1199</option>
+                    <option value="1-hour Telephonic - ₹999">1-hour Telephonic Consultation - ₹999</option>
+                </select>
+
+                <label for="preferred_date">Preferred Date</label>
+                <input type="date" id="preferred_date" name="preferred_date">
+
+                <label for="preferred_time">Preferred Time</label>
+                <input type="time" id="preferred_time" name="preferred_time">
+
+                <label for="message">Briefly describe what you'd like to explore *</label>
+                <textarea id="message" name="message" placeholder="Share a few words about what brings you here..." required></textarea>
+
+                <button type="submit" class="btn btn-gold">Send Booking Request</button>
+            </form>
+            <p style="font-size:0.8rem; color:#999; text-align:center; margin-top:1rem;">We respect your privacy. Your details are safe with us.</p>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="logo" style="color:var(--color-cream); font-size:1.8rem;">Therapeutic<span style="color:var(--color-lichen);">Square</span></div>
+            <div class="logo" style="color:var(--color-cream); font-size:1.8rem;">Therapeutic<span style="color:var(--color-gold);">Square</span></div>
             <div class="footer-links">
-                <a href="#about">About Dr. Ranjita</a>
-                <a href="#therapies">Therapies</a>
-                <a href="#booking">Book a Session</a>
-                <a href="#events">Events</a>
-            </div>
-            <p>&copy; 2026 The Therapeutic Square. All rights reserved. | Built with care and contemplation.</p>
-        </div>
-    </footer>
-
-</body>
-</html>
+                <a href="#about">About Dr
